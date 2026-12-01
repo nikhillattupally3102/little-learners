@@ -109,9 +109,11 @@ fingerprints (FNV-1a, web-safe) so the same questions don't come back.
 Rules relax step by step only when a bank runs out.
 
 ## Learning topics (`lib/content/topics.dart`)
-16 rotating topics: farm, wild, ocean, colors, space, countries, body, fruits,
-veggies, vehicles, bugs, birds, sports, helpers, continents & oceans, land & water
-(+ toddler-only abc1, abc2, numbers).
+26 rotating topics: farm, wild, ocean, colors, space, countries, body, fruits,
+veggies, vehicles, bugs, birds, sports, helpers, continents & oceans, land & water,
+plus (in `topics_more.dart`) feelings, weather, clothes, things at home, tools,
+school things, toys & games, musical instruments, plants & flowers and food
+around the world (+ toddler-only abc1, abc2, numbers).
 
 **Depth by grade** (`lib/content/topic_depth.dart`):
 - Pre-K/K: simple fact per card; quiz = picture matching, "Find the…", "Who am I?".
