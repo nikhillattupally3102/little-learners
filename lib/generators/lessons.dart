@@ -105,13 +105,16 @@ List<ExampleQuestion> lessonFor(
           LessonCard(e, group, '${_a(animal)} is ${_a(group).toLowerCase()}.'),
     ],
     WorksheetKind.flags => [
-      for (final c in topics.firstWhere((t) => t.id == 'countries').items)
+      for (final c in [
+        ...topics.firstWhere((t) => t.id == 'countries').items,
+        ...moreFlagCountries,
+      ])
         if (onSheet(c.emoji, c.name))
           LessonCard(c.emoji, c.name, 'This is the flag of ${_the(c.name)}.'),
     ],
     WorksheetKind.capitals => [
       for (final (country, pic, capital) in capitalCities)
-        if (onSheet(pic == '🗺️' ? '' : pic, country) || onSheet('', capital))
+        if (onSheet(pic, country) || onSheet('', capital))
           LessonCard(pic, capital, _end('The capital of $country is $capital')),
     ],
     WorksheetKind.letters => [
@@ -434,6 +437,23 @@ const _extraWords = {
   '🌲': 'a forest',
   '🏞️': 'a river',
   '🧭': 'a compass',
+  '🪥': 'a toothbrush',
+  '🧦': 'socks',
+  '🧢': 'a cap',
+  '🛏️': 'a bed',
+  '💧': 'water',
+  '🩹': 'a bandage',
+  '🧑‍⚕️': 'a doctor',
+  '🕶️': 'sunglasses',
+  '😊': 'happy',
+  '😴': 'sleep',
+  '⛄': 'a snowman',
+  '🧣': 'a scarf',
+  '👢': 'boots',
+  '🪁': 'a kite',
+  '⚡': 'lightning',
+  '☁️': 'the clouds',
+  '🏖️': 'the beach',
 };
 
 /// Ends a sentence with one full stop ("Washington, D.C.").

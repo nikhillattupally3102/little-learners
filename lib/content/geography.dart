@@ -3,6 +3,7 @@
 // answer, wrong answers).
 
 import '../models/models.dart';
+import 'topics.dart' show TopicItem;
 import 'science.dart' show Fact;
 
 const _pk = Level.preK,
@@ -123,6 +124,81 @@ const landWaterFacts = [
     'Sand',
     'Rock',
   ]),
+  // More places for the youngest (picture answers).
+  Fact(_pk, _g2, 'Where do camels walk on sand?', '🐪', '🏜️', [
+    '🌲',
+    'pic:lake',
+  ]),
+  Fact(_pk, _g2, 'Where do people go skiing?', '⛷️', '🏔️', ['🏖️', '🏜️']),
+  Fact(_pk, _g2, 'Where do deer and owls live among the trees?', '🦉', '🌲', [
+    '🌊',
+    '🏜️',
+  ]),
+  Fact(_pk, _g2, 'Where can you swim with dolphins?', '🐬', '🌊', [
+    '🏔️',
+    '🌲',
+  ]),
+  Fact(
+    _pk,
+    _g2,
+    'Where can you hear water crashing down?',
+    '🔊',
+    'pic:waterfall',
+    ['🏜️', '🌲'],
+  ),
+  Fact(_pk, _g2, 'Where can smoke and fire come out of the top?', '💨', '🌋', [
+    '🏝️',
+    'pic:lake',
+  ]),
+  Fact(
+    _pk,
+    _g2,
+    'Where do palm trees grow in the middle of the sea?',
+    '🌴',
+    '🏝️',
+    ['🏔️', 'pic:cave'],
+  ),
+  Fact(_pk, _g2, 'Where do crabs walk on the sand by the sea?', '🦀', '🏖️', [
+    '🌲',
+    '🏔️',
+  ]),
+  // Words for landforms.
+  Fact(_k, _g2, 'A hill is smaller than a…', '⛰️', 'Mountain', [
+    'Pebble',
+    'Puddle',
+  ]),
+  Fact(_k, _g2, 'A small, narrow river is called a…', '💧', 'Stream', [
+    'Cliff',
+    'Desert',
+  ]),
+  Fact(_g1, _g2, 'Low land between two mountains is a…', '⛰️', 'Valley', [
+    'Peak',
+    'Island',
+  ]),
+  Fact(_g1, _g2, 'A big, flat area of grassland is a…', '🌾', 'Plain', [
+    'Peak',
+    'Canyon',
+  ]),
+  Fact(
+    _g1,
+    _g2,
+    'Which is the longest river in the world?',
+    '🏞️',
+    'The Nile',
+    ['The Thames', 'The Seine'],
+  ),
+  Fact(_g2, _g2, 'Land with water on three sides is a…', '🏖️', 'Peninsula', [
+    'Island',
+    'Desert',
+  ]),
+  Fact(
+    _g2,
+    _g2,
+    'The biggest and deepest ocean is the…',
+    '🌊',
+    'Pacific Ocean',
+    ['Arctic Ocean', 'Indian Ocean'],
+  ),
 ];
 
 // ------------------------------------------------- continents & oceans
@@ -489,10 +565,142 @@ const mapFacts = [
     'Contour map',
     ['Road map', 'Weather map'],
   ),
+  Fact(
+    _g1,
+    _g4,
+    'A small picture on a map that stands for something real is a…',
+    '🗺️',
+    'Symbol',
+    ['Scale', 'Pole'],
+  ),
+  Fact(
+    _g1,
+    _g3,
+    'Which map would help you find the lions at the zoo?',
+    '🦁',
+    'A zoo map',
+    ['A weather map', 'A star map'],
+  ),
+  Fact(_g1, _g3, 'On a map, a road is usually shown as a…', '🛣️', 'Line', [
+    'Star',
+    'Circle',
+  ]),
+  Fact(
+    _g1,
+    _g2,
+    'The four main directions are north, south, east and…',
+    '🧭',
+    'West',
+    ['Up', 'Left'],
+  ),
+  Fact(
+    _g1,
+    _g4,
+    'If north is at the top of a map, east is on the…',
+    '🗺️',
+    'Right',
+    ['Left', 'Bottom'],
+  ),
+  Fact(
+    _g1,
+    _g4,
+    'If north is at the top of a map, west is on the…',
+    '🗺️',
+    'Left',
+    ['Right', 'Top'],
+  ),
+  Fact(
+    _g1,
+    _g2,
+    'A map that shows the streets where you live is a…',
+    '🏘️',
+    'Town map',
+    ['World map', 'Star chart'],
+  ),
+  Fact(_g2, _g5, 'A book full of maps is an…', '📚', 'Atlas', [
+    'Album',
+    'Diary',
+  ]),
+  Fact(
+    _g2,
+    _g5,
+    'A star on a country map often marks its…',
+    '⭐',
+    'Capital city',
+    ['Tallest tree', 'Biggest lake'],
+  ),
+  Fact(
+    _g2,
+    _g5,
+    'The imaginary line around the middle of the Earth is the…',
+    '🌍',
+    'Equator',
+    ['North Pole', 'Map key'],
+  ),
+  Fact(
+    _g2,
+    _g5,
+    'The icy place at the very bottom of the globe is the…',
+    '🐧',
+    'South Pole',
+    ['North Pole', 'Equator'],
+  ),
+  Fact(
+    _g3,
+    _g5,
+    'Squares on a map grid are named with a letter and a…',
+    '🔢',
+    'Number',
+    ['Color', 'Animal'],
+  ),
+  Fact(
+    _g3,
+    _g5,
+    'Which direction is halfway between north and west?',
+    '🧭',
+    'North-west',
+    ['South-east', 'North-east'],
+  ),
+  Fact(
+    _g3,
+    _g5,
+    'Which direction is halfway between south and east?',
+    '🧭',
+    'South-east',
+    ['North-west', 'South-west'],
+  ),
+  Fact(
+    _g4,
+    _g5,
+    'A map showing countries and their borders is a…',
+    '🗺️',
+    'Political map',
+    ['Contour map', 'Weather map'],
+  ),
+  Fact(
+    _g4,
+    _g5,
+    'A map showing mountains, rivers and deserts is a…',
+    '🏔️',
+    'Physical map',
+    ['Political map', 'Road map'],
+  ),
+  Fact(
+    _g4,
+    _g5,
+    'A map scale says 1 cm = 10 km. How far is 3 cm on the map?',
+    '📏',
+    '30 km',
+    ['3 km', '13 km'],
+  ),
+  Fact(_g4, _g5, 'Which hemisphere is Australia in?', '🇦🇺', 'Southern', [
+    'Northern',
+    'Western',
+  ]),
 ];
 
 // --------------------------------------------------------- capital cities
-/// (country, flag or picture, capital) — capitals of well-known countries.
+/// (country, flag, capital) — capitals of well-known countries.
 const capitalCities = [
   ('India', '🇮🇳', 'New Delhi'),
   ('the United States', '🇺🇸', 'Washington, D.C.'),
@@ -506,16 +714,82 @@ const capitalCities = [
   ('Mexico', '🇲🇽', 'Mexico City'),
   ('France', '🇫🇷', 'Paris'),
   ('Kenya', '🇰🇪', 'Nairobi'),
-  ('Italy', '🗺️', 'Rome'),
-  ('Germany', '🗺️', 'Berlin'),
-  ('Spain', '🗺️', 'Madrid'),
-  ('Russia', '🗺️', 'Moscow'),
-  ('South Africa', '🗺️', 'Pretoria'),
-  ('Argentina', '🗺️', 'Buenos Aires'),
-  ('South Korea', '🗺️', 'Seoul'),
-  ('Greece', '🗺️', 'Athens'),
-  ('Thailand', '🗺️', 'Bangkok'),
-  ('Peru', '🗺️', 'Lima'),
-  ('New Zealand', '🗺️', 'Wellington'),
-  ('Nigeria', '🗺️', 'Abuja'),
+  ('Italy', '🇮🇹', 'Rome'),
+  ('Germany', '🇩🇪', 'Berlin'),
+  ('Spain', '🇪🇸', 'Madrid'),
+  ('Russia', '🇷🇺', 'Moscow'),
+  ('South Africa', '🇿🇦', 'Pretoria'),
+  ('Argentina', '🇦🇷', 'Buenos Aires'),
+  ('South Korea', '🇰🇷', 'Seoul'),
+  ('Greece', '🇬🇷', 'Athens'),
+  ('Thailand', '🇹🇭', 'Bangkok'),
+  ('Peru', '🇵🇪', 'Lima'),
+  ('New Zealand', '🇳🇿', 'Wellington'),
+  ('Nigeria', '🇳🇬', 'Abuja'),
+];
+
+/// Flags beyond the 12 countries in the Countries learning topic (Grade 2+).
+/// Like the topic cards, each fact starts with "My" and never names the
+/// country, so it works as a clue.
+const moreFlagCountries = [
+  TopicItem(
+    'Italy',
+    '🇮🇹',
+    'My capital is Rome, and pizza was first made here.',
+  ),
+  TopicItem(
+    'Germany',
+    '🇩🇪',
+    'My capital is Berlin, and I am famous for castles and fast trains.',
+  ),
+  TopicItem(
+    'Spain',
+    '🇪🇸',
+    'My capital is Madrid, and people here love flamenco dancing.',
+  ),
+  TopicItem(
+    'Russia',
+    '🇷🇺',
+    'My capital is Moscow, and I am the biggest country in the world.',
+  ),
+  TopicItem(
+    'South Africa',
+    '🇿🇦',
+    'My land is at the southern tip of Africa, where Table Mountain stands.',
+  ),
+  TopicItem(
+    'Argentina',
+    '🇦🇷',
+    'My capital is Buenos Aires, and the tango dance comes from here.',
+  ),
+  TopicItem(
+    'South Korea',
+    '🇰🇷',
+    'My capital is Seoul, and kimchi is a favorite food here.',
+  ),
+  TopicItem(
+    'Greece',
+    '🇬🇷',
+    'My capital is Athens, and the Olympic Games began here long ago.',
+  ),
+  TopicItem(
+    'Thailand',
+    '🇹🇭',
+    'My capital is Bangkok, and the elephant is my national animal.',
+  ),
+  TopicItem(
+    'Peru',
+    '🇵🇪',
+    'My capital is Lima, and the old city of Machu Picchu is in my mountains.',
+  ),
+  TopicItem(
+    'New Zealand',
+    '🇳🇿',
+    'My capital is Wellington, and the kiwi bird lives only here.',
+  ),
+  TopicItem(
+    'Nigeria',
+    '🇳🇬',
+    'My capital is Abuja, and more people live here than in any other African country.',
+  ),
 ];

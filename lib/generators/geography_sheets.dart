@@ -15,7 +15,12 @@ List<TopicItem> get _flagCountries =>
     topics.firstWhere((t) => t.id == 'countries').items;
 
 List<Question> flags(Gen g) {
-  final countries = _flagCountries;
+  // Grade 1 learns the flags from the Countries topic; Grade 2 and up add
+  // twelve more.
+  final countries = [
+    ..._flagCountries,
+    if (g.atLeast(Level.grade2)) ...moreFlagCountries,
+  ];
   return g.mix(g.count, [
     // Which flag belongs to this country?
     () {
@@ -55,11 +60,13 @@ List<Question> flags(Gen g) {
   ]);
 }
 
+Set<String> get _topicFlags => {for (final c in _flagCountries) c.emoji};
+
 List<Question> capitals(Gen g) {
   // Grade 3 sticks to the countries from the learning topic; later grades
   // get the whole list.
   final pool = g.atMost(Level.grade3)
-      ? capitalCities.where((c) => c.$2 != '🗺️').toList()
+      ? capitalCities.where((c) => _topicFlags.contains(c.$2)).toList()
       : capitalCities;
   return g.mix(g.count, [
     () {

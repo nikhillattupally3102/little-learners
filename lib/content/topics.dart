@@ -1,6 +1,7 @@
 import 'package:flutter/painting.dart' show Color;
 
 import '../theme.dart';
+import 'topics_more.dart';
 
 class TopicItem {
   const TopicItem(
@@ -526,4 +527,5 @@ const topics = [
       picture: '🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪',
     ),
   ], toddlerOnly: true),
+  ...moreTopics,
 ];

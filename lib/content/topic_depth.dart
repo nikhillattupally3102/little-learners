@@ -6,6 +6,7 @@
 
 import '../models/models.dart';
 import 'science.dart' show Fact;
+import 'topics_more.dart';
 
 const _g1 = Level.grade1,
     _g2 = Level.grade2,
@@ -16,6 +17,7 @@ const _g1 = Level.grade1,
 /// Grade 2 and up: a second, deeper fact for each card. Like the simple
 /// fact, it never names the item, so it also works as a "Who am I?" clue.
 const deeperFacts = <String, Map<String, String>>{
+  ...moreDeeperFacts,
   'farm': {
     'Cow':
         'I have one stomach split into four parts, and I chew my food twice.',
@@ -263,6 +265,7 @@ const deeperFacts = <String, Map<String, String>>{
 
 /// Harder quiz questions for each learning topic, from Grade 1 up.
 const topicQuestions = <String, List<Fact>>{
+  ...moreTopicQuestions,
   'farm': [
     Fact(_g1, _g2, 'A baby cow is called a…', '🐮', 'calf', ['kid', 'foal']),
     Fact(_g1, _g2, 'A baby horse is called a…', '🐴', 'foal', [

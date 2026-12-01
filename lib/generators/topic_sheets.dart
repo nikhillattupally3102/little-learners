@@ -20,6 +20,13 @@ const _family = {
   'birds': 'animals',
   'fruits': 'food',
   'veggies': 'food',
+  'plants': 'food',
+  'worldFood': 'food',
+  'clothes': 'things',
+  'home': 'things',
+  'tools': 'things',
+  'school': 'things',
+  'toys': 'things',
 };
 
 String _familyOf(Topic t) => _family[t.id] ?? t.id;
@@ -80,7 +87,7 @@ List<Question> topicQuiz(Gen g, Topic t) {
   final emojis = {for (final i in items) i.emoji};
   final intruders = [
     for (final other in topics)
-      if (_familyOf(other) != _familyOf(t))
+      if (!other.toddlerOnly && _familyOf(other) != _familyOf(t))
         for (final i in other.items)
           if (!names.contains(i.name.toLowerCase()) &&
               !emojis.contains(i.emoji))
@@ -119,7 +126,8 @@ List<Question> topicQuiz(Gen g, Topic t) {
       () {
         final i = g.one(items);
         return g.choice(
-          prompt: 'Find the ${i.name.toLowerCase()}!',
+          prompt:
+              'Find the ${i.name.toLowerCase()}${t.kindOf == 'feeling' ? ' face' : ''}!',
           visual: const ListenVisual(),
           answer: i.emoji,
           wrong: emojis,

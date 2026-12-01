@@ -654,16 +654,20 @@ List<Question> tTrace(Gen g, ToddlerFocus f) => [
 /// The learning quiz for toddlers: "Find the cow!" taps, no reading
 /// (letters and numbers sessions ask for the letter or number itself).
 List<Question> toddlerTopicQuiz(Gen g, Topic t) {
-  final pool = [
+  final drawn = [
     for (final i in t.items)
       if (t.toddlerOnly || _drawn(i.emoji)) i,
   ];
+  // Too few drawings for a quiz: use the emoji pictures too.
+  final pool = drawn.length >= 4 ? drawn : t.items;
   return g.many(g.count, () {
     final target = g.one(pool);
     final kind = t.kindOf == 'letter' || t.kindOf == 'number'
         ? 'the ${t.kindOf} ${target.name}'
         : t.kindOf == 'color'
         ? _lower(target.name)
+        : t.kindOf == 'feeling'
+        ? 'the ${_lower(target.name)} face'
         : 'the ${_lower(target.name)}';
     return _pictures(
       g,

@@ -1,4 +1,5 @@
 import '../models/models.dart';
+import 'science_more.dart';
 
 /// A multiple-choice fact question for a range of levels.
 class Fact {
@@ -957,23 +958,20 @@ const _babyAnimalsBase = [
   ('🐖', 'Pig', 'Piglet'),
 ];
 
-// ---------------------------------------------------------------------------
-// TEMPORARY public names (added by the lead after the science agent was cut
-// off by a usage limit). They point at the existing content so the app builds.
-// When the science work resumes, replace these with the expanded banks.
-const myBodyFacts = _myBodyBase;
-const weatherFacts = _weatherBase;
-const plantFacts = _plantBase;
-const lifeCycleFacts = _lifeCycleBase;
-const matterFacts = _matterBase;
-const spaceFacts = _spaceBase;
-const humanBodyFacts = _humanBodyBase;
-const earthFacts = _earthBase;
-const forceFacts = _forceBase;
-const ecosystemFacts = _ecosystemBase;
-const animalSounds = _animalSoundsBase;
-const sinkFloatItems = _sinkFloatItemsBase;
-const livingItems = _livingItemsBase;
-const animalGroupItems = _animalGroupItemsBase;
-const animalHomes = _animalHomesBase;
-const babyAnimals = _babyAnimalsBase;
+// Public banks: the original facts plus the extra ones in science_more.dart.
+const myBodyFacts = [..._myBodyBase, ...moreMyBody];
+const weatherFacts = [..._weatherBase, ...moreWeather];
+const plantFacts = [..._plantBase, ...morePlants];
+const lifeCycleFacts = [..._lifeCycleBase, ...moreLifeCycles];
+const matterFacts = [..._matterBase, ...moreMatter];
+const spaceFacts = [..._spaceBase, ...moreSpace];
+const humanBodyFacts = [..._humanBodyBase, ...moreHumanBody];
+const earthFacts = [..._earthBase, ...moreEarth];
+const forceFacts = [..._forceBase, ...moreForces];
+const ecosystemFacts = [..._ecosystemBase, ...moreEcosystems];
+const animalSounds = [..._animalSoundsBase, ...moreAnimalSounds];
+const sinkFloatItems = [..._sinkFloatItemsBase, ...moreSinkFloat];
+const livingItems = [..._livingItemsBase, ...moreLiving];
+const animalGroupItems = [..._animalGroupItemsBase, ...moreAnimalGroups];
+const animalHomes = [..._animalHomesBase, ...moreAnimalHomes];
+const babyAnimals = [..._babyAnimalsBase, ...moreBabyAnimals];

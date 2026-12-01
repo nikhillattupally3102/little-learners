@@ -207,7 +207,7 @@ String _inHome(String home) {
   return switch (h) {
     'ice' => 'on the ice',
     'ocean' || 'desert' || 'jungle' => 'in the $h',
-    _ => 'in a $h',
+    _ => 'in ${'aeiou'.contains(h[0]) ? 'an' : 'a'} $h',
   };
 }
 
